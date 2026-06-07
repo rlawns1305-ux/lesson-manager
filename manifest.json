@@ -1,0 +1,41 @@
+{
+  "name": "배드민턴 레슨 관리",
+  "short_name": "레슨관리",
+  "description": "배드민턴 레슨 총무를 위한 회원·회비·일정 관리 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1e3a8a",
+  "theme_color": "#1d4ed8",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "productivity",
+    "sports"
+  ],
+  "shortcuts": [
+    {
+      "name": "대시보드",
+      "url": "./index.html#dashboard",
+      "description": "대시보드 바로가기"
+    },
+    {
+      "name": "회비 관리",
+      "url": "./index.html#fees",
+      "description": "회비 납부 현황"
+    }
+  ]
+}

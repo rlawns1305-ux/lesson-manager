@@ -1,0 +1,594 @@
+/* ════════════════════════════════════════════
+   배드민턴 레슨 관리 시스템 - 스타일
+   ════════════════════════════════════════════ */
+
+:root {
+  --sidebar-w: 220px;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --blue-900: #1e3a8a;
+  --blue-100: #dbeafe;
+  --slate-50:  #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+}
+
+/* ── Base ── */
+body {
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  background: var(--slate-100);
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════
+   SIDEBAR OVERLAY (모바일 전용)
+══════════════════════════════════════════ */
+#sb-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+#sb-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ══════════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════════ */
+#sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: linear-gradient(175deg, var(--blue-900) 0%, var(--blue-700) 100%);
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transition: transform .3s ease;
+}
+
+.sb-brand {
+  padding: 22px 18px 18px;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+.sb-brand .title { font-size: 1.15rem; font-weight: 700; }
+.sb-brand .sub   { font-size: 0.68rem; opacity: .65; margin-top: 2px; }
+
+.sb-nav { padding: 10px 0; flex: 1; }
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 18px;
+  color: rgba(255,255,255,.72);
+  background: none;
+  border: none;
+  border-right: 3px solid transparent;
+  text-align: left;
+  font-size: .93rem;
+  cursor: pointer;
+  transition: all .18s;
+}
+.nav-btn:hover  { background: rgba(255,255,255,.1); color: #fff; }
+.nav-btn.active {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  font-weight: 700;
+  border-right-color: #93c5fd;
+}
+.nav-btn i { width: 20px; text-align: center; font-size: 1.05rem; }
+
+.sb-footer {
+  padding: 14px 18px;
+  color: rgba(255,255,255,.35);
+  font-size: .65rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+/* ══════════════════════════════════════════
+   TOPBAR
+══════════════════════════════════════════ */
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--slate-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  gap: 12px;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#hamburger {
+  background: none;
+  border: 1px solid var(--slate-200);
+  border-radius: 7px;
+  width: 38px;
+  height: 38px;
+  display: none; /* desktop에서 숨김, 모바일에서 표시 */
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.25rem;
+  color: var(--slate-700);
+  flex-shrink: 0;
+  transition: background .15s;
+}
+#hamburger:hover { background: var(--slate-100); }
+#topbar-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--slate-800);
+}
+#topbar-date {
+  font-size: .72rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════
+   BOTTOM NAV (모바일 전용)
+══════════════════════════════════════════ */
+#bottom-nav {
+  display: none; /* 모바일에서만 표시 */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 800;
+  background: #fff;
+  border-top: 1px solid var(--slate-200);
+  padding: 2px 0 max(4px, env(safe-area-inset-bottom));
+  box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+}
+.bnav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 4px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: .63rem;
+  cursor: pointer;
+  transition: color .15s;
+  min-height: 52px;
+  -webkit-tap-highlight-color: transparent;
+}
+.bnav-btn i { font-size: 1.25rem; }
+.bnav-btn.active { color: var(--blue-700); }
+.bnav-btn:hover  { color: var(--slate-700); }
+
+/* ══════════════════════════════════════════
+   MAIN LAYOUT
+══════════════════════════════════════════ */
+#app { margin-left: var(--sidebar-w); min-height: 100vh; }
+
+.ph {
+  background: #fff;
+  padding: 14px 26px;
+  border-bottom: 1px solid var(--slate-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ph h1 { font-size: 1.3rem; font-weight: 700; color: var(--slate-800); margin: 0; }
+
+.ca { padding: 22px 26px; }
+
+/* ══════════════════════════════════════════
+   CARDS
+══════════════════════════════════════════ */
+.card {
+  border: 1px solid var(--slate-200);
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  border-radius: 12px;
+}
+.card-header {
+  background: #fff;
+  border-bottom: 1px solid var(--slate-200);
+  padding: 14px 18px;
+  font-weight: 600;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+/* ── Stat cards ── */
+.sc {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.07);
+  border: 1px solid var(--slate-200);
+  transition: transform .18s, box-shadow .18s;
+}
+.sc .lbl { font-size: .75rem; color: #64748b; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.sc .val { font-size: 1.9rem; font-weight: 700; color: var(--slate-800); margin: 3px 0; }
+.sc .sub { font-size: .75rem; color: #64748b; }
+
+/* 클릭 가능한 카드 */
+.sc.clickable {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sc.clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+}
+.sc.clickable:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(0,0,0,.07);
+}
+.sc .goto {
+  font-size: .68rem;
+  color: #3b82f6;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════════
+   TABLES
+══════════════════════════════════════════ */
+.table th {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #64748b;
+  font-weight: 600;
+  background: var(--slate-50);
+}
+.table td { vertical-align: middle; color: var(--slate-700); font-size: .88rem; }
+
+/* ══════════════════════════════════════════
+   MONTH SELECTOR
+══════════════════════════════════════════ */
+.ms {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  padding: 7px 14px;
+}
+.ms .md { font-size: 1.05rem; font-weight: 700; color: var(--slate-800); min-width: 110px; text-align: center; }
+
+/* ══════════════════════════════════════════
+   CALENDAR
+══════════════════════════════════════════ */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.cal-hdr {
+  text-align: center;
+  font-size: .72rem;
+  font-weight: 700;
+  color: #64748b;
+  padding: 4px 2px;
+}
+
+/* Calendar day cell */
+.cal-day {
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4px 2px 3px;
+  border-radius: 7px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all .14s;
+  user-select: none;
+  gap: 2px;
+}
+.cal-day.empty { cursor: default; }
+.cal-day:not(.empty):hover { background: #eff6ff; border-color: #93c5fd; }
+
+.cal-day-num {
+  font-size: .83rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Day states */
+.cal-day.lesson {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+}
+.cal-day.lesson .cal-day-num { color: #fff; font-weight: 700; }
+.cal-day.lesson:hover { background: var(--blue-800); }
+
+.cal-day.today:not(.lesson) { border-color: #f59e0b; }
+.cal-day.today:not(.lesson) .cal-day-num { font-weight: 700; color: #b45309; }
+
+/* Day of week colors */
+.cal-day.sun:not(.lesson) .cal-day-num { color: #ef4444; }
+.cal-day.sat:not(.lesson) .cal-day-num { color: #3b82f6; }
+
+/* Event dots row */
+.cal-dots {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 8px;
+}
+.cal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.cal-dot.coach { background: #f97316; }
+.cal-dot.gym   { background: #ef4444; }
+.cal-dot.other { background: #eab308; }
+
+/* ══════════════════════════════════════════
+   ATTENDANCE TABLE
+══════════════════════════════════════════ */
+.att-cell {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: .7rem;
+  font-weight: 700;
+  border: 2px solid var(--slate-200);
+  background: var(--slate-50);
+  transition: all .12s;
+}
+.att-cell.present { background: #22c55e; border-color: #22c55e; color: #fff; }
+.att-cell:hover { border-color: #22c55e; }
+
+/* ══════════════════════════════════════════
+   FEE BADGES
+══════════════════════════════════════════ */
+.fee-bdg {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-block;
+  transition: opacity .15s;
+}
+.fee-bdg:hover { opacity: .8; }
+.fee-bdg.paid   { background: #dcfce7; color: #15803d; }
+.fee-bdg.unpaid { background: #fee2e2; color: #dc2626; }
+
+/* ══════════════════════════════════════════
+   EVENT TYPE BADGES (레슨일정)
+══════════════════════════════════════════ */
+.evt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.evt-chip.coach { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
+.evt-chip.gym   { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+.evt-chip.other { background: #fefce8; color: #ca8a04; border: 1px solid #fde68a; }
+
+/* ══════════════════════════════════════════
+   DATE DETAIL MODAL
+══════════════════════════════════════════ */
+.date-info-box {
+  background: var(--blue-100);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.date-info-box .date-label { font-weight: 700; color: var(--blue-800); font-size: 1rem; }
+.date-info-box .date-day   { font-size: .85rem; color: #1d4ed8; }
+
+.lesson-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--slate-200);
+  margin-bottom: 16px;
+}
+
+.evt-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--slate-200);
+  border-radius: 7px;
+  margin-bottom: 6px;
+  background: var(--slate-50);
+}
+.evt-list-item .evt-title { flex: 1; font-size: .88rem; }
+.evt-list-note  { font-size: .75rem; color: #64748b; }
+
+/* ══════════════════════════════════════════
+   MESSAGE TEXTAREA
+══════════════════════════════════════════ */
+.msg-ta {
+  font-family: 'Malgun Gothic', 'Courier New', monospace;
+  font-size: .88rem;
+  line-height: 1.75;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+}
+
+/* ══════════════════════════════════════════
+   SETTINGS / RULES
+══════════════════════════════════════════ */
+.rule-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 6px;
+  margin-bottom: 7px;
+}
+
+/* ══════════════════════════════════════════
+   EXCEL EXPORT BUTTONS
+══════════════════════════════════════════ */
+.excel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+  text-decoration: none;
+}
+.excel-btn:hover { background: #15803d; color: #fff; }
+.excel-btn i { font-size: .9rem; }
+
+/* ══════════════════════════════════════════
+   SECTION VISIBILITY
+══════════════════════════════════════════ */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+.toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; }
+.toast { border-radius: 8px; }
+
+/* ══════════════════════════════════════════
+   MISC
+══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* Progress bar in stats */
+.mini-prog {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--slate-200);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.mini-prog-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--blue-700);
+  transition: width .4s ease;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — DESKTOP (≥769px)
+══════════════════════════════════════════ */
+@media (min-width: 769px) {
+  #hamburger   { display: none !important; }
+  #bottom-nav  { display: none !important; }
+  #sb-overlay  { display: none !important; }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — MOBILE / TABLET (≤768px)
+══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* 사이드바: 화면 밖으로 숨김, 열리면 슬라이드인 */
+  #sidebar {
+    transform: translateX(-100%);
+    z-index: 1000;
+  }
+  #sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* 오버레이 모바일에서 활성 */
+  #sb-overlay { display: block; }
+
+  /* 앱 영역: 사이드바 없이 전체 너비, 하단 내비 공간 확보 */
+  #app {
+    margin-left: 0;
+    padding-bottom: 64px;
+  }
+
+  /* 햄버거 버튼 표시 */
+  #hamburger { display: flex; }
+
+  /* 하단 내비 표시 */
+  #bottom-nav { display: flex; }
+
+  /* 페이지 헤더 타이틀 숨김 (topbar에서 표시) */
+  .ph h1 { display: none; }
+  .ph {
+    padding: 10px 16px;
+    min-height: 0;
+  }
+
+  /* 콘텐츠 패딩 축소 */
+  .ca { padding: 14px 14px; }
+
+  /* 달력 셀 터치 친화 크기 */
+  .cal-day {
+    min-height: 48px;
+    padding: 5px 2px;
+  }
+  .cal-day-num { font-size: .9rem; }
+
+  /* 출석 버튼 터치 크기 */
+  .att-cell {
+    width: 38px;
+    height: 38px;
+    font-size: .8rem;
+  }
+
+  /* 회비 뱃지 터치 크기 */
+  .fee-bdg {
+    padding: 7px 13px;
+    font-size: .82rem;
+  }
+
+  /* 통계 카드 모바일 패딩 */
+  .sc { padding: 14px 14px; }
+  .sc .val { font-size: 1.6rem; }
+
+  /* 테이블 작게 */
+  .table th, .table td { font-size: .8rem; }
+}
